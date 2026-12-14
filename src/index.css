@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   Design tokens — bright sky
+   ───────────────────────────────────────────── */
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", ui-serif, cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sky: #2e9bff;
+  --color-sky-deep: #0b6fd8;
+  --color-sky-soft: #9ed3ff;
+  --color-sky-pale: #e8f4ff;
+  --color-paper: #f7f9fb;
+  --color-ink: #0c1017;
+  --color-muted: #5c6675;
+  --color-faint: #eef2f6;
+  --color-line: #e2e8f0;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-sky);
+  color: #fff;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ─────────────────────────────────────────────
+   Primitives
+   ───────────────────────────────────────────── */
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Sky gradient used by hero + footer */
+.sky-bg {
+  background:
+    linear-gradient(
+      180deg,
+      #1f8ffb 0%,
+      #3aa4ff 26%,
+      #7cc3ff 58%,
+      #c3e3ff 82%,
+      var(--color-paper) 100%
+    );
+}
+
+.sky-solid {
+  background: linear-gradient(180deg, #35a1ff 0%, #1a86f2 100%);
+}
+
+/* Soft white card */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 2px rgba(12, 16, 23, 0.04), 0 12px 32px -18px rgba(12, 16, 23, 0.18);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 30px -12px rgba(12, 40, 80, 0.28);
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-sky-deep);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Marquee */
+@keyframes slide-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: slide-x var(--dur, 40s) linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+
+@keyframes float-cloud {
+  from { transform: translate3d(-12%, 0, 0); }
+  to { transform: translate3d(12%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body[data-cursor="on"],
+body[data-cursor="on"] * {
+  cursor: none !important;
+}
+
+/* Range inputs */
+input[type="range"] {
+  accent-color: var(--color-sky);
+}
